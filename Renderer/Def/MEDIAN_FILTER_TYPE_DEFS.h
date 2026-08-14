@@ -1,0 +1,20 @@
+//
+// Created by Enrique on 7/7/2021.
+//
+
+#ifndef VULKAN_RENDERER_MEDIAN_FILTER_TYPE_DEFS_H
+#define VULKAN_RENDERER_MEDIAN_FILTER_TYPE_DEFS_H
+namespace scraphat::render::vulkan
+{
+    enum MEDIAN_FILTER_TYPE_DEFS
+    {
+        MEDIAN_MULTIPASS_SQUARED, MEDIAN_POISSON
+    };
+
+    enum MEDIAN_FILTER_DIRECTION
+    {
+        MEDIAN_HORIZONTAL, MEDIAN_VERTICAL
+    };
+
+}
+#endif //VULKAN_RENDERER_MEDIAN_FILTER_TYPE_DEFS_H

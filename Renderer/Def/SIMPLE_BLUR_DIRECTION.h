@@ -1,0 +1,14 @@
+//
+// Created by Enrique on 04/01/2022.
+//
+
+#ifndef VULKAN_RENDERER_SIMPLE_BLUR_DIRECTION_H
+#define VULKAN_RENDERER_SIMPLE_BLUR_DIRECTION_H
+namespace scraphat::render::vulkan
+{
+    enum SIMPLE_BLUR_DIRECTION
+    {
+        SB_DIR_VERTICAL, SB_DIR_HORIZONTAL
+    };
+}
+#endif //VULKAN_RENDERER_SIMPLE_BLUR_DIRECTION_H

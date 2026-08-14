@@ -1,0 +1,2 @@
+La mitad derecha de la camisa tiene AO verde
+La mitad izquierda no tiene slot de albedo

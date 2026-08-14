@@ -1,0 +1,12 @@
+//
+// Created by rfmorera on 28/09/22.
+//
+
+#ifndef VULKANRENDER_RENDERVULKANCONFIG_H
+#define VULKANRENDER_RENDERVULKANCONFIG_H
+
+// the configured options and settings for Tutorial
+#define VulkanRender_VERSION_MAJOR @VulkanRender_VERSION_MAJOR@
+#define VulkanRender_VERSION_MINOR @VulkanRender_VERSION_MINOR@
+
+#endif //VULKANRENDER_RENDERVULKANCONFIG_H
