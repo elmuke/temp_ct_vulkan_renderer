@@ -1,6 +1,24 @@
 cmake_minimum_required(VERSION 3.19)
 project(VulkanRender VERSION 1.0)
 
+# Auto-Initialize Submodules
+if(EXISTS "${CMAKE_SOURCE_DIR}/.gitmodules" AND NOT EXISTS "${CMAKE_SOURCE_DIR}/Renderer/third_party/spdlog/CMakeLists.txt")
+    find_package(Git QUIET)
+    if(GIT_FOUND)
+        message(STATUS "Submodule CMakeLists.txt not found. Initializing Git submodules...")
+        execute_process(
+            COMMAND ${GIT_EXECUTABLE} submodule update --init --recursive
+            WORKING_DIRECTORY ${CMAKE_SOURCE_DIR}
+            RESULT_VARIABLE GIT_SUBMOD_RESULT
+        )
+        if(NOT GIT_SUBMOD_RESULT EQUAL "0")
+            message(FATAL_ERROR "git submodule update --init --recursive failed with ${GIT_SUBMOD_RESULT}, please checkout submodules")
+        endif()
+    else()
+        message(WARNING "Git not found! Cannot auto-initialize submodules. Please ensure dependencies are available.")
+    endif()
+endif()
+
 # Get OS information
 if (CMAKE_HOST_WIN32)
     set(WINDOWS 1)

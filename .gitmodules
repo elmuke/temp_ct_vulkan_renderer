@@ -1,3 +1,15 @@
 [submodule "Renderer/third_party/spdlog"]
 	path = Renderer/third_party/spdlog
 	url = https://github.com/gabime/spdlog.git
+[submodule "Renderer/third_party/VulkanMemoryAllocator"]
+	path = Renderer/third_party/VulkanMemoryAllocator
+	url = https://github.com/GPUOpen-LibrariesAndSDKs/VulkanMemoryAllocator.git
+[submodule "Renderer/third_party/libjpeg-turbo"]
+	path = Renderer/third_party/libjpeg-turbo
+	url = https://github.com/libjpeg-turbo/libjpeg-turbo.git
+[submodule "Renderer/third_party/SDL2"]
+	path = Renderer/third_party/SDL2
+	url = https://github.com/libsdl-org/SDL.git
+[submodule "Renderer/third_party/opencv"]
+	path = Renderer/third_party/opencv
+	url = https://github.com/opencv/opencv.git
