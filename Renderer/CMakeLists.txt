@@ -220,7 +220,13 @@ target_link_libraries(${PROJECT_NAME} PUBLIC DataStructure SHGMTFileReader)
 
 ### VMA
 #set(VulkanMemoryAllocator_DIR "${CMAKE_CURRENT_SOURCE_DIR}/lib/VulkanMemoryAllocator/${CMAKE_SYSTEM_NAME}/${CMAKE_BUILD_TYPE}/share/cmake/VulkanMemoryAllocator/")
-find_package(VulkanMemoryAllocator REQUIRED)
+find_package(VulkanMemoryAllocator QUIET)
+if(NOT VulkanMemoryAllocator_FOUND)
+    message(STATUS "VulkanMemoryAllocator not found locally. Falling back to third_party submodule.")
+    add_subdirectory(third_party/VulkanMemoryAllocator)
+else()
+    message(STATUS "Found VulkanMemoryAllocator locally.")
+endif()
 target_link_libraries(${PROJECT_NAME} PUBLIC GPUOpen::VulkanMemoryAllocator)
 
 ### GLM (headers only)
@@ -258,7 +264,13 @@ target_link_libraries(${PROJECT_NAME} PUBLIC Vulkan::Vulkan)
 
 ### LIBJPEG
 #set(libjpeg-turbo_DIR "${CMAKE_CURRENT_SOURCE_DIR}/lib/libjpeg/lib/cmake/libjpeg-turbo")
-find_package(libjpeg-turbo CONFIG REQUIRED)
+find_package(libjpeg-turbo CONFIG QUIET)
+if(NOT libjpeg-turbo_FOUND)
+    message(STATUS "libjpeg-turbo not found locally. Falling back to third_party submodule.")
+    add_subdirectory(third_party/libjpeg-turbo)
+else()
+    message(STATUS "Found libjpeg-turbo locally.")
+endif()
 target_link_libraries(${PROJECT_NAME} PUBLIC $<IF:$<TARGET_EXISTS:libjpeg-turbo::jpeg>,libjpeg-turbo::jpeg,libjpeg-turbo::jpeg-static>)
 
 ### build fragment shaders
@@ -301,13 +313,25 @@ if (LINUX)
     target_link_libraries(${PROJECT_NAME} PRIVATE X11 Xext Xxf86vm ${CMAKE_DL_LIBS})
 
     ###SDL2
-    find_package(SDL2 REQUIRED)
+    find_package(SDL2 QUIET)
+    if(NOT SDL2_FOUND AND NOT TARGET SDL2::SDL2)
+        message(STATUS "SDL2 not found locally. Falling back to third_party submodule.")
+        add_subdirectory(third_party/SDL2)
+    elseif(SDL2_FOUND)
+        message(STATUS "Found SDL2 locally.")
+    endif()
     include_directories(${SDL2_INCLUDE_DIRS})
     target_link_libraries(${PROJECT_NAME} PUBLIC SDL2::SDL2 SDL2::SDL2main SDL2::SDL2-static)
 
 endif ()
 
-find_package(SDL2 REQUIRED)
+find_package(SDL2 QUIET)
+if(NOT SDL2_FOUND AND NOT TARGET SDL2::SDL2)
+    message(STATUS "SDL2 not found locally. Falling back to third_party submodule.")
+    add_subdirectory(third_party/SDL2)
+elseif(SDL2_FOUND)
+    message(STATUS "Found SDL2 locally.")
+endif()
 target_link_libraries(${PROJECT_NAME} PUBLIC SDL2::SDL2 SDL2::SDL2main)
 
 if (WINDOWS)
